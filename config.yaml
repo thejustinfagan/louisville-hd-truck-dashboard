@@ -1,0 +1,65 @@
+# Louisville HD Truck Morning Dashboard - Configuration
+
+default_city:
+  name: Louisville
+  state: KY
+  zip: "40217"
+  radius_miles: 50
+  neighbor:
+    name: Lexington
+    state: KY
+
+competitors:
+  - slug: fleetpride
+    name: FleetPride
+    website: https://www.fleetpride.com
+    type: national
+    locations: [KY]
+
+  - slug: truckpro
+    name: TruckPro
+    website: https://www.truckpro.com
+    type: national
+    locations: [Louisville]
+
+  - slug: hda-truck-pride
+    name: HDA Truck Pride
+    website: https://www.hdatruckpride.com
+    type: coop
+
+  - slug: inland-truck-parts
+    name: Inland Truck Parts
+    website: https://www.inlandtruck.com
+    type: regional
+    locations: [Louisville]
+
+  - slug: vipar-heavy-duty
+    name: VIPAR Heavy Duty
+    website: https://www.viparhd.com
+    type: group
+
+  - slug: local-oem-dealers
+    name: Local OEM Dealers (Peterbilt/Kenworth/Volvo/Mack)
+    type: dealer
+    locations: [Louisville, Lexington]
+
+tickers:
+  - symbol: CMI
+    name: Cummins
+  - symbol: PCAR
+    name: Paccar
+  - symbol: ALSN
+    name: Allison Transmission
+  - symbol: WNC
+    name: Wabash National
+
+refresh:
+  daily_time: "05:30"
+  timezone: America/Chicago
+  on_demand: true
+
+# LLM / Extraction settings (for future phases)
+llm:
+  primary: ollama
+  model: llama3.1:70b
+  fallback: claude-haiku
