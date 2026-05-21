@@ -7,6 +7,9 @@ import argparse
 import logging
 from datetime import datetime
 
+from scrapers.fuel import fetch_fuel_price
+from render.dashboard import render_dashboard
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s"
@@ -25,13 +28,18 @@ def main():
 
     if args.refresh:
         logger.info("Full refresh requested")
-        # TODO: Call scrapers in sequence
-        # 1. Fuel (AAA metro → state → EIA)
-        # 2. Markets (yfinance)
-        # 3. News (HD + Aftermarket + Local)
-        # 4. Competitors
-        # 5. Render Jinja2 dashboard
-        logger.info("Refresh logic not yet implemented (Phase 1 scaffold)")
+
+        # 1. Fuel (placeholder for now)
+        fuel_data = fetch_fuel_price()
+
+        # 2. Render dashboard
+        dashboard_data = {
+            "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M %Z"),
+            "fuel": fuel_data,
+        }
+        render_dashboard(dashboard_data)
+
+        logger.info("Refresh complete. Open output/dashboard.html")
     else:
         logger.info("No action specified. Use --refresh to run.")
 
